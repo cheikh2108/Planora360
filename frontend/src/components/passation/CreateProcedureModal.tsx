@@ -104,7 +104,7 @@ export function CreateProcedureModal({ open, onClose, onSuccess }: CreateProcedu
         </FormField>
 
         <div className="grid gap-5 md:grid-cols-2">
-          <FormField label="Méthode de passation" required>
+          <FormField label="Méthode de passation" required info="passation.methode">
             <Select
               value={formData.methode}
               onChange={(e) => setFormData({ ...formData, methode: e.target.value })}

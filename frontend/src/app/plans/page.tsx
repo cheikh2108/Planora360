@@ -1,5 +1,6 @@
 'use client';
 
+import { InfoTip } from '@/components/ui/info-tip';
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { plansApi, zonesApi } from '@/lib/api';
@@ -175,16 +176,16 @@ function CreatePlanModal({ open, onClose, onCreated }: { open: boolean; onClose:
             <Input type="date" value={form.periodEnd} onChange={set('periodEnd')} error={!!errors.periodEnd} />
           </FormField>
         </div>
-        <FormField label="Objectifs stratégiques">
+        <FormField label="Objectifs stratégiques" info="plan.strategicObjectives">
           <Textarea value={form.strategicGoals} onChange={set('strategicGoals')} rows={3} placeholder="Décrire les objectifs stratégiques..." />
         </FormField>
-        <FormField label="Résultats attendus">
+        <FormField label="Résultats attendus" info="activity.expectedResults">
           <Textarea value={form.expectedResults} onChange={set('expectedResults')} rows={3} placeholder="Quels résultats sont attendus..." />
         </FormField>
         <FormField label="Budget prévisionnel (FCFA)">
           <Input type="number" value={form.budgetPrevisional} onChange={set('budgetPrevisional')} placeholder="Ex: 50000000" min="0" />
         </FormField>
-        <FormField label="Zones d'intervention">
+        <FormField label="Zones d'intervention" info="activity.zones">
           <ZoneMultiselect
             value={form.zoneIds}
             onChange={(zoneIds) => setForm(f => ({ ...f, zoneIds }))}

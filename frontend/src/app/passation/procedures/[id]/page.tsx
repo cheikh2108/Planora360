@@ -1,5 +1,6 @@
 'use client';
 
+import { InfoTip } from '@/components/ui/info-tip';
 import { useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -411,8 +412,8 @@ export default function ProcedureDetailPage() {
             <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <FileText size={16} className="text-slate-600" />
-                <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600">
-                  Soumissions reçues
+                <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-slate-600">
+                  Soumissions reçues <InfoTip term="passation.soumission" />
                 </p>
                 <span className="text-xs tabular-nums text-slate-600">({soumissions.length})</span>
               </div>

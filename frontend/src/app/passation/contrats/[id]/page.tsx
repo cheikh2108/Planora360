@@ -1,5 +1,6 @@
 'use client';
 
+import { InfoTip } from '@/components/ui/info-tip';
 import { useState, useMemo } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
@@ -367,8 +368,8 @@ export default function ContratDetailPage() {
               <p className="text-2xl font-extrabold text-slate-900 mb-1 tabular-nums">
                 {stats.livrablesReceptionnes} / {stats.nombreLivrables}
               </p>
-              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                Livrables réceptionnés
+              <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                Livrables réceptionnés <InfoTip term="passation.livrable" />
               </p>
               <div className="mt-3 h-2 bg-blue-50 rounded-full overflow-hidden">
                 <div
@@ -405,8 +406,8 @@ export default function ContratDetailPage() {
               <p className="text-2xl font-extrabold text-slate-900 mb-1 tabular-nums">
                 {stats.nombreAvenants}
               </p>
-              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">
-                Avenants signés
+              <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">
+                Avenants signés <InfoTip term="passation.avenant" />
               </p>
               {stats.nombreAvenants > 0 && contrat.montantRevise && (
                 <p className="text-xs text-amber-600">

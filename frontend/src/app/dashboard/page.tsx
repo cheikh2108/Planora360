@@ -1,5 +1,6 @@
 'use client';
 
+import { InfoTip } from '@/components/ui/info-tip';
 import { useState, useSyncExternalStore } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { dashboardApi, activitiesApi, plansApi } from '@/lib/api';
@@ -477,7 +478,7 @@ export default function DashboardPage() {
           {/* Taux physique */}
           <div className="bg-[#0f1e38] rounded-2xl border border-[#1a2e52] p-5 flex flex-col gap-4 text-white">
             <div className="flex items-center justify-between">
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-white/40">Exécution physique</p>
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-white/40 flex items-center gap-1.5">Exécution physique<InfoTip term="activity.physical" tone="light" /></p>
               <TrendingUp size={16} className="text-indigo-400" />
             </div>
             {loadingOverview ? <div className="h-24 bg-white/5 rounded-xl animate-pulse" /> : (
@@ -515,7 +516,7 @@ export default function DashboardPage() {
           {/* Circuit de validation */}
           <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col gap-4">
             <div className="flex items-center justify-between">
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600">Circuit de validation</p>
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 flex items-center gap-1.5">Circuit de validation<InfoTip term="validation.circuit" /></p>
               <Clock size={16} className="text-amber-500" />
             </div>
             <div className="flex-1 flex flex-col justify-center">
@@ -556,7 +557,7 @@ export default function DashboardPage() {
           {/* Activités critiques */}
           <div className="bg-white rounded-2xl border border-slate-200 p-5">
             <div className="flex items-center justify-between mb-1">
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600">Activités critiques</p>
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 flex items-center gap-1.5">Activités critiques<InfoTip term="activity.critical" /></p>
               <Link href="/activities?status=EN_RETARD" className="text-xs text-[#2563eb] hover:underline font-medium">
                 Voir tout →
               </Link>
@@ -704,31 +705,31 @@ export default function DashboardPage() {
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-y md:divide-y-0 md:divide-x divide-white/[0.06]">
               <div className="px-4 md:px-5 py-4">
-                <p className="text-[10px] uppercase tracking-widest text-white/30 mb-2">Prévu</p>
+                <p className="text-[10px] uppercase tracking-widest text-white/30 mb-2 flex items-center gap-1.5">Prévu<InfoTip term="budget.planned" tone="light" /></p>
                 <p className="text-xl md:text-2xl font-bold tabular-nums">{formatCurrency(overview.budgetPlanned)}</p>
               </div>
               <div className="px-4 md:px-5 py-4">
-                <p className="text-[10px] uppercase tracking-widest text-white/30 mb-2">Engagé</p>
+                <p className="text-[10px] uppercase tracking-widest text-white/30 mb-2 flex items-center gap-1.5">Engagé<InfoTip term="budget.committed" tone="light" /></p>
                 <p className="text-xl md:text-2xl font-bold tabular-nums text-blue-400">{formatCurrency(overview.budgetCommitted)}</p>
                 <p className="text-[10px] text-white/20 mt-1">{overview.commitmentRate}%</p>
               </div>
               <div className="px-4 md:px-5 py-4">
-                <p className="text-[10px] uppercase tracking-widest text-white/30 mb-2">Disponible</p>
+                <p className="text-[10px] uppercase tracking-widest text-white/30 mb-2 flex items-center gap-1.5">Disponible<InfoTip term="budget.available" tone="light" /></p>
                 <p className="text-xl md:text-2xl font-bold tabular-nums text-indigo-400">{formatCurrency(overview.availableBalance)}</p>
                 <p className="text-[10px] text-white/20 mt-1">Prévu - Engagé</p>
               </div>
               <div className="px-4 md:px-5 py-4">
-                <p className="text-[10px] uppercase tracking-widest text-white/30 mb-2">Exécuté</p>
+                <p className="text-[10px] uppercase tracking-widest text-white/30 mb-2 flex items-center gap-1.5">Exécuté<InfoTip term="budget.executed" tone="light" /></p>
                 <p className="text-xl md:text-2xl font-bold tabular-nums text-emerald-400">{formatCurrency(overview.budgetExecuted)}</p>
                 <p className="text-[10px] text-white/20 mt-1">{overview.executionRate}%</p>
               </div>
               <div className="px-4 md:px-5 py-4">
-                <p className="text-[10px] uppercase tracking-widest text-white/30 mb-2">Reste à payer</p>
+                <p className="text-[10px] uppercase tracking-widest text-white/30 mb-2 flex items-center gap-1.5">Reste à payer<InfoTip term="budget.remaining" tone="light" /></p>
                 <p className="text-xl md:text-2xl font-bold tabular-nums text-orange-400">{formatCurrency(overview.remainingToPay)}</p>
                 <p className="text-[10px] text-white/20 mt-1">Engagé - Exécuté</p>
               </div>
               <div className="px-4 md:px-5 py-4">
-                <p className="text-[10px] uppercase tracking-widest text-white/30 mb-2">Taux exéc.</p>
+                <p className="text-[10px] uppercase tracking-widest text-white/30 mb-2 flex items-center gap-1.5">Taux exéc.<InfoTip term="budget.rate" tone="light" /></p>
                 <p className="text-xl md:text-2xl font-bold tabular-nums text-amber-300">{overview.executionRate}%</p>
               </div>
             </div>

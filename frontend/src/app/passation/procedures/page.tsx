@@ -1,5 +1,6 @@
 'use client';
 
+import { InfoTip } from '@/components/ui/info-tip';
 import { useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
@@ -142,7 +143,7 @@ export default function ProceduresPage() {
         {/* Table */}
         <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
           <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600">Liste des procédures</p>
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 flex items-center gap-1.5">Liste des procédures<InfoTip term="passation.methode" /></p>
             {filteredProcedures && filteredProcedures.length > 0 && (
               <span className="text-xs tabular-nums text-slate-600">{filteredProcedures.length}</span>
             )}

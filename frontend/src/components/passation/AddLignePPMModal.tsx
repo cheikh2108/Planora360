@@ -135,7 +135,7 @@ export function AddLignePPMModal({ open, onClose, ppmId, onSuccess }: AddLignePP
             />
           </FormField>
 
-          <FormField label="Méthode de passation" required>
+          <FormField label="Méthode de passation" required info="passation.methode">
             <Select
               value={formData.methode}
               onChange={(e) => setFormData({ ...formData, methode: e.target.value })}
@@ -149,7 +149,7 @@ export function AddLignePPMModal({ open, onClose, ppmId, onSuccess }: AddLignePP
             </Select>
           </FormField>
 
-          <FormField label="Trimestre prévu" required>
+          <FormField label="Trimestre prévu" required info="passation.trimestre">
             <Select
               value={formData.trimestre}
               onChange={(e) => setFormData({ ...formData, trimestre: parseInt(e.target.value) })}
@@ -185,7 +185,7 @@ export function AddLignePPMModal({ open, onClose, ppmId, onSuccess }: AddLignePP
             />
           </FormField>
 
-          <FormField label="Ligne budgétaire">
+          <FormField label="Ligne budgétaire" info="passation.ligneBudgetaire">
             <Input
               value={formData.ligneBudgetaire}
               onChange={(e) => setFormData({ ...formData, ligneBudgetaire: e.target.value })}

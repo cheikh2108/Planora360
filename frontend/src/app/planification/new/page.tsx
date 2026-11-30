@@ -1,5 +1,6 @@
 'use client';
 
+import { InfoTip } from '@/components/ui/info-tip';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Header } from '@/components/layout/header';
@@ -180,9 +181,12 @@ export default function NewPlanificationPage() {
               <div key={objIndex} className="bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1 space-y-2">
-                    <label className="text-sm font-medium text-slate-900">
-                      Objectif {objIndex + 1} *
-                    </label>
+                    <div className="flex items-center gap-1.5">
+                      <label className="text-sm font-medium text-slate-900">
+                        Objectif {objIndex + 1} *
+                      </label>
+                      <InfoTip term="plan.objective" />
+                    </div>
                     <Input
                       required
                       placeholder="Ex: Réduire la mortalité maternelle de 30%"
@@ -207,6 +211,7 @@ export default function NewPlanificationPage() {
                     <label className="text-sm font-medium text-slate-700 flex items-center gap-1.5">
                       <CheckCircle size={14} className="text-green-600" />
                       Résultats attendus
+                      <InfoTip term="plan.results" />
                     </label>
                     <button
                       type="button"
@@ -244,6 +249,7 @@ export default function NewPlanificationPage() {
                     <label className="text-sm font-medium text-slate-700 flex items-center gap-1.5">
                       <TrendingUp size={14} className="text-indigo-600" />
                       Indicateurs de mesure
+                      <InfoTip term="plan.indicators" />
                     </label>
                     <button
                       type="button"

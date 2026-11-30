@@ -1,5 +1,6 @@
 'use client';
 
+import { InfoTip } from '@/components/ui/info-tip';
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { validationsApi } from '@/lib/api';
@@ -125,22 +126,27 @@ export default function ValidationsPage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3">
           {[
             { label: 'En attente', value: totalPending,  color: 'text-amber-600',  bg: 'bg-white border-slate-200' },
-            { label: 'Urgentes',   value: urgentCount,     color: 'text-red-600',    bg: urgentCount > 0 ? 'bg-red-50 border-red-100' : 'bg-white border-slate-200' },
+            { label: 'Urgentes', info: 'validation.urgent' as const,   value: urgentCount,     color: 'text-red-600',    bg: urgentCount > 0 ? 'bg-red-50 border-red-100' : 'bg-white border-slate-200' },
             {
               label: 'Soumission',
+              info: 'validation.submission' as const,
               value: pending.filter(p => p.currentStep === 'SOUMISSION').length,
               color: 'text-blue-600',
               bg: 'bg-white border-slate-200',
             },
             {
               label: 'Vérification',
+              info: 'validation.hierarchical' as const,
               value: pending.filter(p => p.currentStep === 'VERIFICATION_HIERARCHIQUE').length,
               color: 'text-indigo-600',
               bg: 'bg-white border-slate-200',
             },
           ].map(s => (
             <div key={s.label} className={cn('rounded-2xl border p-3 md:p-4 flex flex-col gap-1', s.bg)}>
-              <p className="text-[9px] md:text-[10px] font-semibold uppercase tracking-widest text-slate-600">{s.label}</p>
+              <p className="flex items-center gap-1.5 text-[9px] md:text-[10px] font-semibold uppercase tracking-widest text-slate-600">
+                {s.label}
+                {'info' in s && s.info && <InfoTip term={s.info} />}
+              </p>
               <p className={cn('text-2xl md:text-4xl font-bold tabular-nums', s.color)}>{s.value}</p>
             </div>
           ))}
@@ -149,7 +155,7 @@ export default function ValidationsPage() {
         {/* Queue card */}
         <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600">File d'attente</p>
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 flex items-center gap-1.5">File d'attente<InfoTip term="validation.circuit" /></p>
             {byStep.length > 0 && (
               <div className="flex items-center gap-2">
                 {byStep.map(s => (

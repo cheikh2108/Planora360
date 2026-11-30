@@ -13,6 +13,8 @@ import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/auth-context';
 import { getErrorMessage } from '@/lib/api';
 import { cn } from '@/lib/utils';
+import { InfoTip } from '@/components/ui/info-tip';
+import type { GlossaryKey } from '@/lib/glossary';
 import {
   COMPLAINT_CATEGORIES, COMPLAINT_STATUSES, COMPLAINT_TYPES, STATUS_STYLES, TYPE_STYLES,
   complaintsApi, daysLeft, formatDay, fullName, isOpen,
@@ -94,7 +96,7 @@ export default function ComplaintsPage() {
       <main className="flex-1 px-4 md:px-6 py-6 space-y-5">
         {/* Indicateurs */}
         <section aria-label="Indicateurs" className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <Kpi icon={Inbox} label="À traiter" value={s?.open} hint={s ? `${s.total} au total` : undefined} />
+          <Kpi icon={Inbox} info="complaint.toProcess" label="À traiter" value={s?.open} hint={s ? `${s.total} au total` : undefined} />
           <Kpi
             icon={AlertTriangle}
             label="En retard"
@@ -103,8 +105,8 @@ export default function ComplaintsPage() {
             hint="délai de réponse dépassé"
             onClick={() => { setView('overdue'); setPage(1); }}
           />
-          <Kpi icon={Timer} label="Délai moyen" value={s?.avgResolutionDays ?? '—'} unit={s?.avgResolutionDays != null ? 'j' : undefined} hint="de la réception à la réponse" />
-          <Kpi icon={TrendingUp} label="Réponses dans les délais" value={s?.resolvedOnTimeRate ?? '—'} unit={s?.resolvedOnTimeRate != null ? '%' : undefined} hint={s ? `${s.receivedThisMonth} reçue${s.receivedThisMonth > 1 ? 's' : ''} ce mois-ci` : undefined} />
+          <Kpi icon={Timer} info="complaint.avgDelay" label="Délai moyen" value={s?.avgResolutionDays ?? '—'} unit={s?.avgResolutionDays != null ? 'j' : undefined} hint="de la réception à la réponse" />
+          <Kpi icon={TrendingUp} info="complaint.onTime" label="Réponses dans les délais" value={s?.resolvedOnTimeRate ?? '—'} unit={s?.resolvedOnTimeRate != null ? '%' : undefined} hint={s ? `${s.receivedThisMonth} reçue${s.receivedThisMonth > 1 ? 's' : ''} ce mois-ci` : undefined} />
         </section>
 
         <div className="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-5 items-start">
@@ -180,8 +182,8 @@ export default function ComplaintsPage() {
   );
 }
 
-function Kpi({ icon: Icon, label, value, unit, hint, tone = 'neutral', onClick }: {
-  icon: React.ElementType; label: string; value: number | string | undefined; unit?: string; hint?: string; tone?: 'neutral' | 'alert'; onClick?: () => void;
+function Kpi({ icon: Icon, label, info, value, unit, hint, tone = 'neutral', onClick }: {
+  icon: React.ElementType; label: string; info?: GlossaryKey; value: number | string | undefined; unit?: string; hint?: string; tone?: 'neutral' | 'alert'; onClick?: () => void;
 }) {
   const Tag = onClick ? 'button' : 'div';
   return (
@@ -194,7 +196,11 @@ function Kpi({ icon: Icon, label, value, unit, hint, tone = 'neutral', onClick }
       )}
     >
       <span className="flex items-center justify-between">
-        <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-600">{label}</span>
+        <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-slate-600">
+          {label}
+          {/* pas de « i » dans une carte cliquable (bouton dans un bouton) */}
+          {info && !onClick && <InfoTip term={info} />}
+        </span>
         <Icon size={14} className={tone === 'alert' ? 'text-rose-600' : 'text-slate-500'} aria-hidden />
       </span>
       <span className={cn('text-3xl font-bold tabular-nums leading-none', tone === 'alert' ? 'text-rose-700' : 'text-slate-900')}>
@@ -346,7 +352,7 @@ function PublicFormCard() {
     <section className="bg-white rounded-2xl border border-slate-200 p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-sm font-semibold text-slate-900">Formulaire public</h2>
+          <h2 className="flex items-center gap-1.5 text-sm font-semibold text-slate-900">Formulaire public <InfoTip term="complaint.publicForm" /></h2>
           <p className="text-xs text-slate-600 mt-0.5 leading-snug">
             Les bénéficiaires déposent une plainte sans compte et reçoivent un numéro de suivi.
           </p>

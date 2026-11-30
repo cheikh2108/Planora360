@@ -1,5 +1,6 @@
 'use client';
 
+import { InfoTip } from '@/components/ui/info-tip';
 import { useQuery } from '@tanstack/react-query';
 import { budgetsApi, plansApi } from '@/lib/api';
 import { Header } from '@/components/layout/header';
@@ -140,14 +141,14 @@ export default function BudgetsPage() {
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 md:gap-4">
               {/* Budget prévu — dark card */}
               <div className="bg-[#0f1e38] text-white rounded-2xl p-3 md:p-5 flex flex-col gap-1">
-                <p className="text-[9px] md:text-[10px] font-semibold uppercase tracking-widest text-white/50">Budget prévu</p>
+                <p className="text-[9px] md:text-[10px] font-semibold uppercase tracking-widest text-white/50 flex items-center gap-1.5">Budget prévu<InfoTip term="budget.planned" tone="light" /></p>
                 <p className="text-2xl md:text-3xl font-bold tabular-nums leading-none mt-1">{fmt(summary.totalPlanned)}</p>
                 <p className="text-[11px] md:text-xs text-white/40 mt-1">Enveloppe</p>
               </div>
 
               {/* Budget engagé */}
               <div className="bg-white rounded-2xl border border-slate-200 p-3 md:p-5 flex flex-col gap-1">
-                <p className="text-[9px] md:text-[10px] font-semibold uppercase tracking-widest text-slate-600">Engagé</p>
+                <p className="text-[9px] md:text-[10px] font-semibold uppercase tracking-widest text-slate-600 flex items-center gap-1.5">Engagé<InfoTip term="budget.committed" /></p>
                 <p className="text-2xl md:text-3xl font-bold tabular-nums text-blue-600 leading-none mt-1">{fmt(summary.totalCommitted)}</p>
                 <p className="text-[11px] md:text-xs text-slate-600 mt-1">
                   {summary.commitmentRate}% du prévu
@@ -156,21 +157,21 @@ export default function BudgetsPage() {
 
               {/* Solde disponible */}
               <div className="bg-white rounded-2xl border border-slate-200 p-3 md:p-5 flex flex-col gap-1">
-                <p className="text-[9px] md:text-[10px] font-semibold uppercase tracking-widest text-slate-600">Disponible</p>
+                <p className="text-[9px] md:text-[10px] font-semibold uppercase tracking-widest text-slate-600 flex items-center gap-1.5">Disponible<InfoTip term="budget.available" /></p>
                 <p className="text-2xl md:text-3xl font-bold tabular-nums text-indigo-600 leading-none mt-1">{fmt(summary.availableBalance)}</p>
                 <p className="text-[11px] md:text-xs text-slate-600 mt-1">Peut encore engager</p>
               </div>
 
               {/* Budget exécuté */}
               <div className="bg-white rounded-2xl border border-slate-200 p-3 md:p-5 flex flex-col gap-1">
-                <p className="text-[9px] md:text-[10px] font-semibold uppercase tracking-widest text-slate-600">Exécuté</p>
+                <p className="text-[9px] md:text-[10px] font-semibold uppercase tracking-widest text-slate-600 flex items-center gap-1.5">Exécuté<InfoTip term="budget.executed" /></p>
                 <p className="text-2xl md:text-3xl font-bold tabular-nums text-green-600 leading-none mt-1">{fmt(summary.totalExecuted)}</p>
                 <p className="text-[11px] md:text-xs text-slate-600 mt-1">{rate}% du prévu</p>
               </div>
 
               {/* Reste à payer */}
               <div className="bg-white rounded-2xl border border-slate-200 p-3 md:p-5 flex flex-col gap-1">
-                <p className="text-[9px] md:text-[10px] font-semibold uppercase tracking-widest text-slate-600">Reste à payer</p>
+                <p className="text-[9px] md:text-[10px] font-semibold uppercase tracking-widest text-slate-600 flex items-center gap-1.5">Reste à payer<InfoTip term="budget.remaining" /></p>
                 <p className="text-2xl md:text-3xl font-bold tabular-nums text-orange-600 leading-none mt-1">{fmt(summary.remainingToPay)}</p>
                 <p className="text-[11px] md:text-xs text-slate-600 mt-1">Engagé non payé</p>
               </div>
@@ -183,7 +184,7 @@ export default function BudgetsPage() {
                                       'bg-amber-50 border-amber-200'
               )}>
                 <div className="flex items-center justify-between">
-                  <p className="text-[9px] md:text-[10px] font-semibold uppercase tracking-widest text-slate-600">Taux</p>
+                  <p className="text-[9px] md:text-[10px] font-semibold uppercase tracking-widest text-slate-600 flex items-center gap-1.5">Taux<InfoTip term="budget.rate" /></p>
                   {trend === 'up'
                     ? <TrendingUp size={14} className="text-green-500" />
                     : trend === 'down'

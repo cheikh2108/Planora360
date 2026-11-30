@@ -1,5 +1,6 @@
 'use client';
 
+import { InfoTip } from '@/components/ui/info-tip';
 import { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { indicatorsApi, plansApi, activitiesApi } from '@/lib/api';
@@ -86,7 +87,7 @@ function IndicatorModal({
           <Input value={form.title} onChange={set('title')} placeholder="Ex: Taux de réalisation des formations" autoFocus />
         </FormField>
         <div className="grid grid-cols-2 gap-4">
-          <FormField label="Unité de mesure">
+          <FormField label="Unité de mesure" info="indicator.unit">
             <Input value={form.unit} onChange={set('unit')} placeholder="Ex: %, personnes, km..." />
           </FormField>
           <FormField label="Activité liée">
@@ -97,13 +98,13 @@ function IndicatorModal({
           </FormField>
         </div>
         <div className="grid grid-cols-3 gap-4">
-          <FormField label="Valeur de base">
+          <FormField label="Valeur de base" info="indicator.baseline">
             <Input type="number" value={form.baseline} onChange={set('baseline')} min="0" step="any" />
           </FormField>
-          <FormField label="Cible" required>
+          <FormField label="Cible" required info="indicator.target">
             <Input type="number" value={form.target} onChange={set('target')} min="0" step="any" placeholder="0" />
           </FormField>
-          <FormField label="Réalisé">
+          <FormField label="Réalisé" info="indicator.achieved">
             <Input type="number" value={form.achieved} onChange={set('achieved')} min="0" step="any" />
           </FormField>
         </div>
@@ -242,10 +243,10 @@ export default function IndicatorsPage() {
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-100">
                     <th className="text-left px-5 py-3 text-[10px] font-semibold uppercase tracking-widest text-slate-600">Indicateur</th>
-                    <th className="text-right px-4 py-3 text-[10px] font-semibold uppercase tracking-widest text-slate-600 hidden sm:table-cell">Base</th>
-                    <th className="text-right px-4 py-3 text-[10px] font-semibold uppercase tracking-widest text-slate-600">Cible</th>
+                    <th className="text-right px-4 py-3 text-[10px] font-semibold uppercase tracking-widest text-slate-600 hidden sm:table-cell"><span className="inline-flex items-center gap-1.5">Base <InfoTip term="indicator.baseline" /></span></th>
+                    <th className="text-right px-4 py-3 text-[10px] font-semibold uppercase tracking-widest text-slate-600"><span className="inline-flex items-center gap-1.5">Cible <InfoTip term="indicator.target" /></span></th>
                     <th className="text-right px-4 py-3 text-[10px] font-semibold uppercase tracking-widest text-slate-600">Réalisé</th>
-                    <th className="px-4 py-3 text-[10px] font-semibold uppercase tracking-widest text-slate-600 hidden md:table-cell w-36">Progression</th>
+                    <th className="px-4 py-3 text-[10px] font-semibold uppercase tracking-widest text-slate-600 hidden md:table-cell w-36"><span className="inline-flex items-center gap-1.5">Progression <InfoTip term="indicator.progress" /></span></th>
                     <th className="text-right px-4 py-3 text-[10px] font-semibold uppercase tracking-widest text-slate-600 hidden lg:table-cell">Échéance</th>
                     <th className="w-20" />
                   </tr>

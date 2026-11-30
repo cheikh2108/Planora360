@@ -1,5 +1,6 @@
 'use client';
 
+import { InfoTip } from '@/components/ui/info-tip';
 import { useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -194,7 +195,7 @@ function AddActivityModal({
         <FormField label="Description">
           <Textarea value={form.description} onChange={set('description')} rows={2} placeholder="Description..." />
         </FormField>
-        <FormField label="Résultats attendus">
+        <FormField label="Résultats attendus" info="activity.expectedResults">
           <Textarea value={form.expectedResults} onChange={set('expectedResults')} rows={2} placeholder="Quels résultats concrets sont attendus ?" />
         </FormField>
         <FormField label="Priorité">
@@ -227,7 +228,7 @@ function AddActivityModal({
             />
           </FormField>
         </div>
-        <FormField label="Zones d'intervention">
+        <FormField label="Zones d'intervention" info="activity.zones">
           <ZoneMultiselect
             value={form.zoneIds}
             onChange={(zoneIds) => setForm(f => ({ ...f, zoneIds }))}
@@ -255,7 +256,7 @@ function AddAxisModal({ open, onClose, planId }: { open: boolean; onClose: () =>
   return (
     <Modal open={open} onClose={onClose} title="Nouvel axe" size="sm">
       <form onSubmit={(e) => { e.preventDefault(); if (title.trim()) mutate(); }} className="space-y-4">
-        <FormField label="Titre de l'axe" required>
+        <FormField label="Titre de l'axe" required info="activity.axis">
           <Input value={title} onChange={e => setTitle(e.target.value)} placeholder="Axe stratégique 1" autoFocus />
         </FormField>
         <div className="flex justify-end gap-3">
@@ -392,13 +393,13 @@ export default function PlanDetailPage() {
         {/* Plan stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { label: 'Axes', value: plan.axes?.length ?? 0 },
+            { label: 'Axes', info: 'activity.axis' as const, value: plan.axes?.length ?? 0 },
             { label: 'Activités', value: totalActivities },
             { label: 'Durée', value: (() => { const d = Math.round((new Date(plan.periodEnd).getTime() - new Date(plan.periodStart).getTime()) / 86400000); return d < 30 ? `${d} j` : `${Math.round(d / 30.44)} mois`; })() },
             { label: 'Budget prévu', value: plan.budgetPrevisional ? formatCurrency(Number(plan.budgetPrevisional)) : '—' },
           ].map(s => (
             <div key={s.label} className="bg-white rounded-2xl border border-slate-200 p-4">
-              <p className="text-xs text-slate-500 mb-1">{s.label}</p>
+              <p className="flex items-center gap-1.5 text-xs text-slate-500 mb-1">{s.label}{'info' in s && s.info && <InfoTip term={s.info} />}</p>
               <p className="text-xl font-bold text-slate-900">{s.value}</p>
             </div>
           ))}
@@ -407,7 +408,7 @@ export default function PlanDetailPage() {
         {/* Objectifs */}
         {plan.strategicGoals && (
           <div className="bg-[#0f1e38]/4 rounded-2xl p-5 border border-[#0f1e38]/10">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#0f1e38]/50 mb-2">Objectifs stratégiques</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0f1e38]/50 mb-2 flex items-center gap-1.5">Objectifs stratégiques<InfoTip term="plan.strategicObjectives" /></p>
             <p className="text-sm text-slate-700 whitespace-pre-wrap">{plan.strategicGoals}</p>
           </div>
         )}

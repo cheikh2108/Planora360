@@ -1,5 +1,6 @@
 'use client';
 
+import { InfoTip } from '@/components/ui/info-tip';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Header } from '@/components/layout/header';
@@ -112,9 +113,12 @@ export default function NewParticipantPage() {
                 />
               </div>
               <div className="space-y-2">
-                <label htmlFor="structure" className="text-sm font-medium text-slate-900">
-                  Structure
-                </label>
+                <div className="flex items-center gap-1.5">
+                  <label htmlFor="structure" className="text-sm font-medium text-slate-900">
+                    Structure
+                  </label>
+                  <InfoTip term="participant.structure" />
+                </div>
                 <Input
                   id="structure"
                   value={formData.structure}
@@ -126,9 +130,12 @@ export default function NewParticipantPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="space-y-2">
-                <label htmlFor="origin" className="text-sm font-medium text-slate-900">
-                  Lieu de provenance
-                </label>
+                <div className="flex items-center gap-1.5">
+                  <label htmlFor="origin" className="text-sm font-medium text-slate-900">
+                    Lieu de provenance
+                  </label>
+                  <InfoTip term="participant.origin" />
+                </div>
                 <Input
                   id="origin"
                   value={formData.origin}

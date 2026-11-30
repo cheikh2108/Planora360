@@ -1,5 +1,6 @@
 'use client';
 
+import { InfoTip } from '@/components/ui/info-tip';
 import { useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -689,7 +690,7 @@ export default function FournisseurDetailPage() {
                 <Ban className="h-6 w-6 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-slate-900">Blacklister le fournisseur</h3>
+                <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900">Blacklister le fournisseur <InfoTip term="passation.blacklist" /></h3>
                 <p className="text-sm text-slate-600">Cette action nécessite une justification</p>
               </div>
             </div>

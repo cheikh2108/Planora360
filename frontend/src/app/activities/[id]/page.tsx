@@ -1,5 +1,6 @@
 'use client';
 
+import { InfoTip } from '@/components/ui/info-tip';
 import { useState, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -218,7 +219,7 @@ export default function ActivityDetailPage() {
 
             <div className="flex flex-col items-end gap-3 shrink-0">
               <div className="text-right">
-                <p className="text-xs text-slate-500 mb-1">Taux de complétion</p>
+                <p className="text-xs text-slate-500 mb-1 flex items-center gap-1.5 justify-end">Taux de complétion<InfoTip term="activity.completion" /></p>
                 <p className="text-3xl font-bold text-slate-900">{activity.completionRate}%</p>
               </div>
               <ProgressBar value={activity.completionRate} className="w-40" size="md" showLabel={false} />
@@ -368,8 +369,9 @@ function ChecklistTab({
         <>
           {mandatory.length > 0 && (
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
+              <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
                 Tâches obligatoires — {mandatory.filter(i => i.progress === 100).length}/{mandatory.length}
+                <InfoTip term="activity.checklist" />
               </p>
               <div className="space-y-2">
                 {mandatory.map(item => <ItemRow key={item.id} item={item} />)}
@@ -411,7 +413,7 @@ function ValidationTab({
   return (
     <div className="space-y-5">
       <div className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6">
-        <p className="text-sm font-semibold text-slate-700 mb-5">État du circuit de validation</p>
+        <p className="flex items-center gap-1.5 text-sm font-semibold text-slate-700 mb-5">État du circuit de validation <InfoTip term="validation.circuit" /></p>
         <ValidationPipeline
           currentStep={currentStep}
           completedSteps={completedSteps}
@@ -521,24 +523,24 @@ function BudgetTab({
       {/* Summary - Logique en cascade */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
         <div className="bg-[#0f1e38] text-white rounded-2xl p-4">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-white/50 mb-1">Prévu</p>
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-white/50 mb-1 flex items-center gap-1.5">Prévu<InfoTip term="budget.planned" tone="light" /></p>
           <p className="text-xl font-bold tabular-nums">{formatCurrency(totalPlanned)}</p>
         </div>
         <div className="bg-white rounded-2xl border border-slate-200 p-4">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 mb-1">Engagé</p>
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 mb-1 flex items-center gap-1.5">Engagé<InfoTip term="budget.committed" /></p>
           <p className="text-xl font-bold tabular-nums text-blue-600">{formatCurrency(totalCommitted)}</p>
         </div>
         <div className="bg-white rounded-2xl border border-slate-200 p-4">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 mb-1">Disponible</p>
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 mb-1 flex items-center gap-1.5">Disponible<InfoTip term="budget.available" /></p>
           <p className="text-xl font-bold tabular-nums text-indigo-600">{formatCurrency(availableBalance)}</p>
           <p className="text-[10px] text-slate-600 mt-0.5">Prévu - Engagé</p>
         </div>
         <div className="bg-white rounded-2xl border border-slate-200 p-4">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 mb-1">Exécuté</p>
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 mb-1 flex items-center gap-1.5">Exécuté<InfoTip term="budget.executed" /></p>
           <p className="text-xl font-bold tabular-nums text-green-600">{formatCurrency(totalExecuted)}</p>
         </div>
         <div className="bg-white rounded-2xl border border-slate-200 p-4">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 mb-1">Reste à payer</p>
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 mb-1 flex items-center gap-1.5">Reste à payer<InfoTip term="budget.remaining" /></p>
           <p className="text-xl font-bold tabular-nums text-orange-600">{formatCurrency(remainingToPay)}</p>
           <p className="text-[10px] text-slate-600 mt-0.5">Engagé - Exécuté</p>
         </div>
@@ -546,7 +548,7 @@ function BudgetTab({
           'rounded-2xl border p-4',
           rate >= 80 ? 'bg-green-50 border-green-200' : rate >= 50 ? 'bg-amber-50 border-amber-200' : 'bg-red-50 border-red-200'
         )}>
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 mb-1">Taux exéc.</p>
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 mb-1 flex items-center gap-1.5">Taux exéc.<InfoTip term="budget.rate" /></p>
           <p className={cn(
             'text-xl font-bold tabular-nums',
             rate >= 80 ? 'text-green-700' : rate >= 50 ? 'text-amber-700' : 'text-red-700'

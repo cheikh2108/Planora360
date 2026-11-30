@@ -2,7 +2,9 @@
 
 import { Search, Menu } from 'lucide-react';
 import { useAuth } from '@/lib/auth-context';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { InfoTip } from '@/components/ui/info-tip';
+import { moduleInfoFor } from '@/lib/glossary';
 import { useState } from 'react';
 import Link from 'next/link';
 import { NotificationsDropdown } from './notifications-dropdown';
@@ -18,6 +20,7 @@ export function Header({ title, subtitle, actions }: HeaderProps) {
   const { user } = useAuth();
   const { toggle } = useMobileMenu();
   const router = useRouter();
+  const moduleInfo = moduleInfoFor(usePathname());
   const [search, setSearch] = useState('');
 
   function handleSearch(e: React.KeyboardEvent<HTMLInputElement>) {
@@ -38,7 +41,10 @@ export function Header({ title, subtitle, actions }: HeaderProps) {
       </button>
 
       <div className="flex-1 min-w-0">
-        <h1 className="text-base md:text-lg font-semibold text-slate-900 truncate">{title}</h1>
+        <div className="flex items-center gap-2 min-w-0">
+          <h1 className="text-base md:text-lg font-semibold text-slate-900 truncate">{title}</h1>
+          {moduleInfo && <InfoTip term={moduleInfo} />}
+        </div>
         {subtitle && <p className="text-xs text-slate-500 truncate hidden sm:block">{subtitle}</p>}
       </div>
 

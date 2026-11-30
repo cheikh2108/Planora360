@@ -1,5 +1,6 @@
 'use client';
 
+import { InfoTip } from '@/components/ui/info-tip';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Header } from '@/components/layout/header';
@@ -62,9 +63,12 @@ export default function NewCapitalisationPage() {
           <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="space-y-2">
-                <label htmlFor="type" className="text-sm font-medium text-slate-900">
-                  Type *
-                </label>
+                <div className="flex items-center gap-1.5">
+                  <label htmlFor="type" className="text-sm font-medium text-slate-900">
+                    Type *
+                  </label>
+                  <InfoTip term="capi.types" />
+                </div>
                 <Select
                   value={formData.type}
                   onValueChange={(value) => setFormData({ ...formData, type: value })}
@@ -169,9 +173,12 @@ export default function NewCapitalisationPage() {
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="lessons" className="text-sm font-medium text-slate-900">
-                Leçons apprises *
-              </label>
+              <div className="flex items-center gap-1.5">
+                <label htmlFor="lessons" className="text-sm font-medium text-slate-900">
+                  Leçons apprises *
+                </label>
+                <InfoTip term="capi.lessons" />
+              </div>
               <Textarea
                 id="lessons"
                 required

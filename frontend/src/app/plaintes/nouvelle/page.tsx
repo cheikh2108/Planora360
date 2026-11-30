@@ -11,6 +11,8 @@ import { Input } from '@/components/ui/input';
 import { useAuth } from '@/lib/auth-context';
 import { activitiesApi, getErrorMessage, plansApi } from '@/lib/api';
 import { cn } from '@/lib/utils';
+import { InfoTip } from '@/components/ui/info-tip';
+import type { GlossaryKey } from '@/lib/glossary';
 import {
   COMPLAINT_CATEGORIES, COMPLAINT_CHANNELS, COMPLAINT_SEVERITIES, COMPLAINT_TYPES, SENSITIVE_CATEGORIES,
   complaintsApi, fullName,
@@ -127,7 +129,7 @@ export default function NewComplaintPage() {
         <form onSubmit={(e) => { e.preventDefault(); if (canSubmit) create.mutate(); }} className="max-w-3xl space-y-5">
           <Section title="Nature">
             <fieldset>
-              <legend className="text-sm font-medium text-slate-900 mb-2">Type *</legend>
+              <legend className="flex items-center gap-1.5 text-sm font-medium text-slate-900 mb-2">Type * <InfoTip term="complaint.type" /></legend>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {(Object.keys(COMPLAINT_TYPES) as ComplaintType[]).map((t) => (
                   <label key={t} className={cn('flex items-center justify-center h-10 rounded-xl border-2 text-sm font-semibold cursor-pointer transition-colors', form.type === t ? 'border-[#2563eb] bg-blue-50 text-[#1d4ed8]' : 'border-slate-200 text-slate-700 hover:border-slate-300')}>
@@ -181,7 +183,7 @@ export default function NewComplaintPage() {
               />
             </Field>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <Field label="Reçue par" htmlFor="channel">
+              <Field label="Reçue par" htmlFor="channel" info="complaint.channel">
                 <select id="channel" value={form.channel} onChange={(e) => set('channel', e.target.value)} className={selectClass}>
                   {Object.entries(COMPLAINT_CHANNELS).filter(([k]) => k !== 'FORMULAIRE_EN_LIGNE').map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                 </select>
@@ -209,7 +211,7 @@ export default function NewComplaintPage() {
             </Field>
           </Section>
 
-          <Section title="Rattachement et traitement">
+          <Section title="Rattachement et traitement" info="complaint.attachment">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Field label="Plan d'action" htmlFor="plan">
                 <select id="plan" value={form.actionPlanId} onChange={(e) => setForm((f) => ({ ...f, actionPlanId: e.target.value, activityId: '' }))} className={selectClass}>
@@ -248,19 +250,22 @@ export default function NewComplaintPage() {
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, info, children }: { title: string; info?: GlossaryKey; children: React.ReactNode }) {
   return (
     <section className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 space-y-4">
-      <h2 className="text-[10px] font-semibold uppercase tracking-widest text-slate-600">{title}</h2>
+      <h2 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-slate-600">{title}{info && <InfoTip term={info} />}</h2>
       {children}
     </section>
   );
 }
 
-function Field({ label, htmlFor, hint, children }: { label: string; htmlFor: string; hint?: string; children: React.ReactNode }) {
+function Field({ label, htmlFor, hint, info, children }: { label: string; htmlFor: string; hint?: string; info?: GlossaryKey; children: React.ReactNode }) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={htmlFor} className="text-sm font-medium text-slate-900">{label}</label>
+      <div className="flex items-center gap-1.5">
+        <label htmlFor={htmlFor} className="text-sm font-medium text-slate-900">{label}</label>
+        {info && <InfoTip term={info} />}
+      </div>
       {children}
       {hint && <p className="text-xs text-slate-500">{hint}</p>}
     </div>

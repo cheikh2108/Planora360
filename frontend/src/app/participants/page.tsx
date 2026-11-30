@@ -1,5 +1,6 @@
 'use client';
 
+import { InfoTip } from '@/components/ui/info-tip';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Header } from '@/components/layout/header';
@@ -258,10 +259,10 @@ export default function ParticipantsPage() {
                       Fonction
                     </th>
                     <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-widest text-slate-600">
-                      Structure
+                      <span className="inline-flex items-center gap-1.5">Structure <InfoTip term="participant.structure" /></span>
                     </th>
                     <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-widest text-slate-600">
-                      Lieu de provenance
+                      <span className="inline-flex items-center gap-1.5">Lieu de provenance <InfoTip term="participant.origin" /></span>
                     </th>
                     <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-widest text-slate-600">
                       Téléphone

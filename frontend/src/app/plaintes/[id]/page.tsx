@@ -11,6 +11,8 @@ import { Header } from '@/components/layout/header';
 import { Button } from '@/components/ui/button';
 import { getErrorMessage } from '@/lib/api';
 import { cn } from '@/lib/utils';
+import { InfoTip } from '@/components/ui/info-tip';
+import type { GlossaryKey } from '@/lib/glossary';
 import {
   COMPLAINT_CATEGORIES, COMPLAINT_CHANNELS, COMPLAINT_SEVERITIES, COMPLAINT_STATUSES, COMPLAINT_TYPES,
   SEVERITY_STYLES, STATUS_STYLES, STATUS_TRANSITIONS, TYPE_STYLES,
@@ -71,16 +73,17 @@ export default function ComplaintDetailPage() {
                 </span>
                 <span className={cn('px-2 py-1 rounded-md text-[11px] font-semibold uppercase tracking-wide', TYPE_STYLES[c.type])}>{COMPLAINT_TYPES[c.type]}</span>
                 {c.sensitive && <span className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-900 text-white text-[11px] font-semibold uppercase tracking-wide"><Lock size={11} aria-hidden />Confidentielle</span>}
+                {c.sensitive && <InfoTip term="complaint.sensitive" />}
               </div>
               <h1 className="text-xl md:text-2xl font-bold text-slate-900 leading-snug">{c.subject}</h1>
               <p className="mt-4 text-sm text-slate-700 leading-relaxed whitespace-pre-line">{c.description}</p>
 
               <dl className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-3 text-sm border-t border-slate-100 pt-4">
                 <Meta label="Catégorie" value={COMPLAINT_CATEGORIES[c.category]} wide />
-                <Meta label="Gravité" value={<span className={SEVERITY_STYLES[c.severity]}>{COMPLAINT_SEVERITIES[c.severity]}</span>} />
-                <Meta label="Reçue par" value={COMPLAINT_CHANNELS[c.channel]} />
+                <Meta label="Gravité" info="complaint.severity" value={<span className={SEVERITY_STYLES[c.severity]}>{COMPLAINT_SEVERITIES[c.severity]}</span>} />
+                <Meta label="Reçue par" info="complaint.channel" value={COMPLAINT_CHANNELS[c.channel]} />
                 <Meta label="Reçue le" value={formatDay(c.receivedAt)} />
-                <Meta label="Échéance" value={formatDay(c.dueDate)} />
+                <Meta label="Échéance" info="complaint.dueDate" value={formatDay(c.dueDate)} />
                 {c.actionPlan && <Meta label="Plan d'action" value={<Link className="text-[#2563eb] hover:underline" href={`/plans/${c.actionPlan.id}`}>{c.actionPlan.title}</Link>} wide />}
                 {c.activity && <Meta label="Activité" value={<Link className="text-[#2563eb] hover:underline" href={`/activities/${c.activity.id}`}>{c.activity.title}</Link>} wide />}
               </dl>
@@ -114,7 +117,7 @@ export default function ComplaintDetailPage() {
 
             {c.permissions.process && transitions.length > 0 && (
               <section className="bg-white rounded-2xl border border-slate-200 p-4">
-                <h2 className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 mb-3">Traitement</h2>
+                <h2 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-slate-600 mb-3">Traitement <InfoTip term="complaint.statuses" /></h2>
                 <div className="flex flex-col gap-2">
                   {transitions.map((to) => (
                     <button
@@ -152,10 +155,10 @@ function Shell({ children }: { children: React.ReactNode }) {
   return <div className="flex flex-col flex-1 min-h-0 overflow-auto"><Header title="Plainte" />{children}</div>;
 }
 
-function Meta({ label, value, wide }: { label: string; value: React.ReactNode; wide?: boolean }) {
+function Meta({ label, value, wide, info }: { label: string; value: React.ReactNode; wide?: boolean; info?: GlossaryKey }) {
   return (
     <div className={wide ? 'col-span-2' : undefined}>
-      <dt className="text-[10px] font-semibold uppercase tracking-widest text-slate-500">{label}</dt>
+      <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-slate-500">{label}{info && <InfoTip term={info} />}</dt>
       <dd className="text-slate-900 mt-0.5">{value}</dd>
     </div>
   );
@@ -181,7 +184,7 @@ function Timeline({ complaint, onCommented }: { complaint: ComplaintDetail; onCo
 
   return (
     <section className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6">
-      <h2 className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 mb-4">Historique et notes internes</h2>
+      <h2 className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-slate-600 mb-4">Historique et notes internes <InfoTip term="complaint.internalNote" /></h2>
 
       {complaint.permissions.process && (
         <form onSubmit={(e) => { e.preventDefault(); if (note.trim()) comment.mutate(); }} className="mb-6">
@@ -281,7 +284,7 @@ function ComplainantCard({ complaint: c }: { complaint: ComplaintDetail }) {
         </div>
       )}
       <p className="text-xs text-slate-500 mt-3 pt-3 border-t border-slate-100">
-        Numéro de suivi à communiquer : <span className="font-mono font-semibold text-slate-800">{c.reference}</span>
+        Numéro de suivi à communiquer : <span className="font-mono font-semibold text-slate-800">{c.reference}</span> <InfoTip term="complaint.reference" />
       </p>
     </section>
   );

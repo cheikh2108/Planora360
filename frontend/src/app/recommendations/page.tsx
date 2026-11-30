@@ -1,5 +1,6 @@
 'use client';
 
+import { InfoTip } from '@/components/ui/info-tip';
 import { useState, useEffect } from 'react';
 
 export const dynamic = 'force-dynamic';
@@ -220,7 +221,7 @@ function CreateRecommendationModal({ open, onClose }: { open: boolean; onClose: 
         </FormField>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <FormField label="Source" required>
+          <FormField label="Source" info="reco.source" required>
             <Select
               value={form.source}
               onChange={(e) => setForm((f) => ({ ...f, source: e.target.value as RecommendationSource }))}
@@ -284,7 +285,7 @@ function CreateRecommendationModal({ open, onClose }: { open: boolean; onClose: 
           </Select>
         </FormField>
 
-        <FormField label="Validateur (optionnel)">
+        <FormField label="Validateur (optionnel)" info="reco.validator">
           <Select
             value={form.validatorId}
             onChange={(e) => setForm((f) => ({ ...f, validatorId: e.target.value }))}
