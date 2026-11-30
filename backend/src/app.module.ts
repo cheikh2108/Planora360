@@ -24,6 +24,7 @@ import { ReportsModule } from './reports/reports.module';
 import { RolesModule } from './roles/roles.module';
 import { IndicatorsModule } from './indicators/indicators.module';
 import { ParticipantsModule } from './participants/participants.module';
+import { ComplaintsModule } from './complaints/complaints.module';
 import { CapitalizationModule } from './capitalization/capitalization.module';
 import { PlanningModule } from './planning/planning.module';
 import { RecommendationsModule } from './recommendations/recommendations.module';
@@ -70,6 +71,7 @@ import { DexpayModule } from './dexpay/dexpay.module';
     RolesModule,
     IndicatorsModule,
     ParticipantsModule,
+    ComplaintsModule,
     CapitalizationModule,
     PlanningModule,
     RecommendationsModule,

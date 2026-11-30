@@ -12,13 +12,16 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateParticipantDto = void 0;
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
+const trim = ({ value }) => (typeof value === 'string' ? value.trim() : value);
+const trimOrUndefined = ({ value }) => typeof value === 'string' ? value.trim() || undefined : value;
 class CreateParticipantDto {
     activityId;
     firstName;
     lastName;
+    jobTitle;
+    structure;
+    origin;
     phone;
-    paymentMode;
-    amount;
 }
 exports.CreateParticipantDto = CreateParticipantDto;
 __decorate([
@@ -27,29 +30,45 @@ __decorate([
     __metadata("design:type", String)
 ], CreateParticipantDto.prototype, "activityId", void 0);
 __decorate([
+    (0, class_transformer_1.Transform)(trim),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.MaxLength)(100),
     __metadata("design:type", String)
 ], CreateParticipantDto.prototype, "firstName", void 0);
 __decorate([
+    (0, class_transformer_1.Transform)(trim),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.MaxLength)(100),
     __metadata("design:type", String)
 ], CreateParticipantDto.prototype, "lastName", void 0);
 __decorate([
+    (0, class_transformer_1.Transform)(trimOrUndefined),
+    (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
-    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.MaxLength)(150),
+    __metadata("design:type", String)
+], CreateParticipantDto.prototype, "jobTitle", void 0);
+__decorate([
+    (0, class_transformer_1.Transform)(trimOrUndefined),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(200),
+    __metadata("design:type", String)
+], CreateParticipantDto.prototype, "structure", void 0);
+__decorate([
+    (0, class_transformer_1.Transform)(trimOrUndefined),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(150),
+    __metadata("design:type", String)
+], CreateParticipantDto.prototype, "origin", void 0);
+__decorate([
+    (0, class_transformer_1.Transform)(trimOrUndefined),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(30),
     __metadata("design:type", String)
 ], CreateParticipantDto.prototype, "phone", void 0);
-__decorate([
-    (0, class_validator_1.IsEnum)(['WAVE', 'ORANGE_MONEY']),
-    (0, class_validator_1.IsNotEmpty)(),
-    __metadata("design:type", String)
-], CreateParticipantDto.prototype, "paymentMode", void 0);
-__decorate([
-    (0, class_validator_1.IsNumber)(),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_transformer_1.Type)(() => Number),
-    __metadata("design:type", Number)
-], CreateParticipantDto.prototype, "amount", void 0);
 //# sourceMappingURL=create-participant.dto.js.map

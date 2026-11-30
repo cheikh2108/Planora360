@@ -28,6 +28,7 @@ export declare class JwtStrategy extends JwtStrategy_base {
             brandColor: string | null;
             status: import(".prisma/client").$Enums.OrganizationStatus;
             rejectionReason: string | null;
+            publicComplaintsEnabled: boolean;
             trialEndsAt: Date | null;
             dexpayCustomerId: string | null;
             dexpaySubscriptionId: string | null;

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Header } from '@/components/layout/header';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { UserPlus, Upload, Trash2, FileSpreadsheet, Phone, CreditCard, DollarSign, Users, Loader2, Filter } from 'lucide-react';
+import { UserPlus, Upload, Trash2, FileSpreadsheet, Users, Loader2, Filter, Building2, MapPin, Briefcase } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import api from '@/lib/api';
 
@@ -76,25 +76,15 @@ export default function ParticipantsPage() {
     }
   };
 
-  const formatAmount = (amount: number) => {
-    return new Intl.NumberFormat('fr-FR', {
-      style: 'currency',
-      currency: 'XOF',
-      minimumFractionDigits: 0,
-    }).format(amount);
-  };
-
-  const getPaymentModeLabel = (mode: string) => {
-    return mode === 'WAVE' ? 'Wave' : 'Orange Money';
-  };
+  // Valeurs distinctes non vides (insensible à la casse)
+  const distinct = (key: 'structure' | 'origin' | 'jobTitle') =>
+    new Set(participants.map((p) => (p[key] || '').trim().toLowerCase()).filter(Boolean)).size;
 
   const stats = {
     total: participants.length,
-    montantTotal: participants.reduce((sum, p) => sum + (p.amount || 0), 0),
-    wave: participants.filter(p => p.paymentMode === 'WAVE').length,
-    orange: participants.filter(p => p.paymentMode === 'ORANGE_MONEY').length,
-    montantWave: participants.filter(p => p.paymentMode === 'WAVE').reduce((sum, p) => sum + (p.amount || 0), 0),
-    montantOrange: participants.filter(p => p.paymentMode === 'ORANGE_MONEY').reduce((sum, p) => sum + (p.amount || 0), 0),
+    structures: distinct('structure'),
+    origins: distinct('origin'),
+    jobTitles: distinct('jobTitle'),
   };
 
   if (loading) {
@@ -140,14 +130,12 @@ export default function ParticipantsPage() {
       <main className="flex-1 px-4 md:px-6 py-6 space-y-5">
         {/* KPI Cards */}
         {selectedActivityId && participants.length > 0 && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {[
-              { label: 'Total', value: stats.total, color: 'text-slate-900', bg: 'bg-white', icon: Users },
-              { label: 'Montant Total', value: `${(stats.montantTotal / 1000).toFixed(0)}k`, color: 'text-green-600', bg: 'bg-green-50', icon: DollarSign },
-              { label: 'Wave', value: stats.wave, color: 'text-blue-600', bg: 'bg-blue-50', icon: CreditCard },
-              { label: 'Orange Money', value: stats.orange, color: 'text-orange-600', bg: 'bg-orange-50', icon: CreditCard },
-              { label: 'Wave (FCFA)', value: `${(stats.montantWave / 1000).toFixed(0)}k`, color: 'text-blue-600', bg: 'bg-blue-50', icon: DollarSign },
-              { label: 'Orange (FCFA)', value: `${(stats.montantOrange / 1000).toFixed(0)}k`, color: 'text-orange-600', bg: 'bg-orange-50', icon: DollarSign },
+              { label: 'Participants', value: stats.total, color: 'text-slate-900', bg: 'bg-white', icon: Users },
+              { label: 'Structures', value: stats.structures, color: 'text-blue-700', bg: 'bg-blue-50', icon: Building2 },
+              { label: 'Lieux de provenance', value: stats.origins, color: 'text-emerald-700', bg: 'bg-emerald-50', icon: MapPin },
+              { label: 'Fonctions', value: stats.jobTitles, color: 'text-violet-700', bg: 'bg-violet-50', icon: Briefcase },
             ].map((stat, idx) => {
               const Icon = stat.icon;
               return (
@@ -226,37 +214,23 @@ export default function ParticipantsPage() {
                 </div>
               </div>
               <div className="p-5">
-                <p className="text-xs text-slate-600 mb-4">Votre fichier doit contenir les colonnes suivantes :</p>
+                <p className="text-xs text-slate-600 mb-4">
+                  Une ligne par participant. Seuls <strong>Prénom</strong> et <strong>Nom</strong> sont obligatoires ; l&apos;ordre des colonnes n&apos;a pas d&apos;importance.
+                </p>
                 <div className="space-y-3">
-                  <div className="flex items-start gap-3 text-sm">
-                    <div className="w-32 shrink-0 font-medium text-slate-900">Prénom</div>
-                    <div className="text-slate-600">Prénom du participant</div>
-                  </div>
-                  <div className="flex items-start gap-3 text-sm">
-                    <div className="w-32 shrink-0 font-medium text-slate-900">Nom</div>
-                    <div className="text-slate-600">Nom du participant</div>
-                  </div>
-                  <div className="flex items-start gap-3 text-sm">
-                    <div className="w-32 shrink-0 font-medium text-slate-900 flex items-center gap-1.5">
-                      <Phone size={12} className="text-slate-600" />
-                      Téléphone
+                  {[
+                    ['Prénom *', 'Prénom du participant'],
+                    ['Nom *', 'Nom du participant'],
+                    ['Fonction', 'Ex : Chargé de suivi, Infirmière, Enseignant'],
+                    ['Structure', 'Ex : Mairie de Kolda, ONG, Poste de santé'],
+                    ['Lieu de provenance', 'Commune, département ou région d’origine'],
+                    ['Téléphone', 'Facultatif'],
+                  ].map(([col, desc]) => (
+                    <div key={col} className="flex items-start gap-3 text-sm">
+                      <div className="w-36 shrink-0 font-medium text-slate-900">{col}</div>
+                      <div className="text-slate-600">{desc}</div>
                     </div>
-                    <div className="text-slate-600">Numéro de téléphone</div>
-                  </div>
-                  <div className="flex items-start gap-3 text-sm">
-                    <div className="w-32 shrink-0 font-medium text-slate-900 flex items-center gap-1.5">
-                      <CreditCard size={12} className="text-slate-600" />
-                      Mode de paiement
-                    </div>
-                    <div className="text-slate-600">WAVE ou ORANGE_MONEY</div>
-                  </div>
-                  <div className="flex items-start gap-3 text-sm">
-                    <div className="w-32 shrink-0 font-medium text-slate-900 flex items-center gap-1.5">
-                      <DollarSign size={12} className="text-slate-600" />
-                      Montant
-                    </div>
-                    <div className="text-slate-600">Montant en FCFA</div>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -278,19 +252,19 @@ export default function ParticipantsPage() {
                 <thead className="bg-slate-50 border-b border-slate-100">
                   <tr>
                     <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-widest text-slate-600">
-                      Prénom
+                      Participant
                     </th>
                     <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-widest text-slate-600">
-                      Nom
+                      Fonction
+                    </th>
+                    <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-widest text-slate-600">
+                      Structure
+                    </th>
+                    <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-widest text-slate-600">
+                      Lieu de provenance
                     </th>
                     <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-widest text-slate-600">
                       Téléphone
-                    </th>
-                    <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-widest text-slate-600">
-                      Mode de paiement
-                    </th>
-                    <th className="px-5 py-3 text-right text-[10px] font-semibold uppercase tracking-widest text-slate-600">
-                      Montant
                     </th>
                     <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-widest text-slate-600">
                       Actions
@@ -300,28 +274,15 @@ export default function ParticipantsPage() {
                 <tbody>
                   {participants.map((participant) => (
                     <tr key={participant.id} className="border-b border-slate-50 last:border-0 hover:bg-slate-50 transition-colors">
-                      <td className="px-5 py-4 text-sm font-medium text-slate-900">{participant.firstName}</td>
-                      <td className="px-5 py-4 text-sm font-medium text-slate-900">{participant.lastName}</td>
-                      <td className="px-5 py-4 text-sm text-slate-600">{participant.phone}</td>
-                      <td className="px-5 py-4">
-                        <span
-                          className={cn(
-                            'inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-medium uppercase tracking-wide',
-                            participant.paymentMode === 'WAVE'
-                              ? 'bg-blue-50 text-blue-700'
-                              : 'bg-orange-50 text-orange-700'
-                          )}
-                        >
-                          <CreditCard size={12} />
-                          {getPaymentModeLabel(participant.paymentMode)}
-                        </span>
-                      </td>
-                      <td className="px-5 py-4 text-sm text-slate-900 text-right font-semibold tabular-nums">
-                        {formatAmount(participant.amount)}
-                      </td>
+                      <td className="px-5 py-4 text-sm font-medium text-slate-900 whitespace-nowrap">{participant.firstName} {participant.lastName}</td>
+                      <td className="px-5 py-4 text-sm text-slate-700">{participant.jobTitle || <span className="text-slate-400">—</span>}</td>
+                      <td className="px-5 py-4 text-sm text-slate-700">{participant.structure || <span className="text-slate-400">—</span>}</td>
+                      <td className="px-5 py-4 text-sm text-slate-700">{participant.origin || <span className="text-slate-400">—</span>}</td>
+                      <td className="px-5 py-4 text-sm text-slate-600 whitespace-nowrap tabular-nums">{participant.phone || <span className="text-slate-400">—</span>}</td>
                       <td className="px-5 py-4 text-center">
                         <button
                           onClick={() => handleDelete(participant.id)}
+                          aria-label={`Supprimer ${participant.firstName} ${participant.lastName}`}
                           className="p-2 text-red-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors"
                         >
                           <Trash2 size={14} />
@@ -335,14 +296,11 @@ export default function ParticipantsPage() {
 
             {/* Total */}
             <div className="border-t border-slate-100 bg-slate-50 px-5 py-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-700">
-                  Total : {participants.length} participant{participants.length > 1 ? 's' : ''}
-                </span>
-                <span className="text-sm font-bold text-slate-900 tabular-nums">
-                  {formatAmount(participants.reduce((sum, p) => sum + (p.amount || 0), 0))}
-                </span>
-              </div>
+              <span className="text-sm font-medium text-slate-700">
+                Total : {participants.length} participant{participants.length > 1 ? 's' : ''}
+                {stats.structures > 0 && ` · ${stats.structures} structure${stats.structures > 1 ? 's' : ''}`}
+                {stats.origins > 0 && ` · ${stats.origins} lieu${stats.origins > 1 ? 'x' : ''} de provenance`}
+              </span>
             </div>
           </div>
         )}

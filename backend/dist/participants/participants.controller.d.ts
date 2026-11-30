@@ -13,9 +13,12 @@ export declare class ParticipantsController {
         lastName: string;
         updatedAt: Date;
         createdBy: string;
-        amount: number;
-        phone: string;
-        paymentMode: string;
+        amount: number | null;
+        phone: string | null;
+        jobTitle: string | null;
+        structure: string | null;
+        origin: string | null;
+        paymentMode: string | null;
     }>;
     import(file: Express.Multer.File, dto: ImportParticipantsDto, req: any): Promise<{
         success: boolean;
@@ -25,6 +28,13 @@ export declare class ParticipantsController {
         }[];
         imported: number;
         total: number;
+        skipped?: undefined;
+    } | {
+        success: boolean;
+        imported: number;
+        total: number;
+        skipped: number;
+        errors: never[];
     }>;
     findByActivity(activityId: string, req: any): Promise<{
         organizationId: string;
@@ -35,9 +45,12 @@ export declare class ParticipantsController {
         lastName: string;
         updatedAt: Date;
         createdBy: string;
-        amount: number;
-        phone: string;
-        paymentMode: string;
+        amount: number | null;
+        phone: string | null;
+        jobTitle: string | null;
+        structure: string | null;
+        origin: string | null;
+        paymentMode: string | null;
     }[]>;
     remove(id: string, req: any): Promise<{
         organizationId: string;
@@ -48,8 +61,11 @@ export declare class ParticipantsController {
         lastName: string;
         updatedAt: Date;
         createdBy: string;
-        amount: number;
-        phone: string;
-        paymentMode: string;
+        amount: number | null;
+        phone: string | null;
+        jobTitle: string | null;
+        structure: string | null;
+        origin: string | null;
+        paymentMode: string | null;
     }>;
 }

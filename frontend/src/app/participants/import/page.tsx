@@ -119,7 +119,8 @@ export default function ImportParticipantsPage() {
                   <div>
                     <h3 className="font-semibold text-slate-900 text-sm">Import réussi</h3>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      {result.imported} participants importés sur {result.total}
+                      {result.imported} participant{result.imported > 1 ? 's' : ''} importé{result.imported > 1 ? 's' : ''}
+                      {result.skipped > 0 && ` · ${result.skipped} déjà inscrit${result.skipped > 1 ? 's' : ''} (même téléphone), ignoré${result.skipped > 1 ? 's' : ''}`}
                     </p>
                   </div>
                 </>

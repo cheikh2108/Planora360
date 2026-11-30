@@ -22,6 +22,8 @@ const SCREENS: [string, string][] = [
   ['/planification/results-matrix', 'Matrice de résultats'],
   ['/capitalisation', 'Capitalisation'],
   ['/participants', 'Participants'],
+  ['/plaintes', 'Plaintes'],
+  ['/plaintes/nouvelle', 'Nouvelle plainte'],
   ['/dashboards/territorial', 'Tableau de bord territorial'],
   ['/passation', 'Passation de marchés'],
   ['/passation/dashboard', 'Passation — tableau de bord'],

@@ -33,6 +33,7 @@ const reports_module_1 = require("./reports/reports.module");
 const roles_module_1 = require("./roles/roles.module");
 const indicators_module_1 = require("./indicators/indicators.module");
 const participants_module_1 = require("./participants/participants.module");
+const complaints_module_1 = require("./complaints/complaints.module");
 const capitalization_module_1 = require("./capitalization/capitalization.module");
 const planning_module_1 = require("./planning/planning.module");
 const recommendations_module_1 = require("./recommendations/recommendations.module");
@@ -82,6 +83,7 @@ exports.AppModule = AppModule = __decorate([
             roles_module_1.RolesModule,
             indicators_module_1.IndicatorsModule,
             participants_module_1.ParticipantsModule,
+            complaints_module_1.ComplaintsModule,
             capitalization_module_1.CapitalizationModule,
             planning_module_1.PlanningModule,
             recommendations_module_1.RecommendationsModule,

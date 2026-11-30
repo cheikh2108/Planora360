@@ -28,6 +28,10 @@ export class CsrfGuard implements CanActivate {
     if (/^\/(api\/)?auth\/(login|register|register\/payment\/[A-Za-z0-9-]+\/retry|refresh|request-quote|forgot-password|reset-password|reset-password\/check)$/.test(path)) {
       return true;
     }
+    // Dépôt public de plainte : anonyme (aucun cookie de session), limité en fréquence
+    if (/^\/(api\/)?public\/complaints\/[A-Za-z0-9_-]+$/.test(path)) {
+      return true;
+    }
     // Webhook DexPay : appel serveur à serveur, authentifié par signature HMAC (voir DexpayController)
     if (/^\/(api\/)?dexpay\/webhook$/.test(path)) {
       return true;

@@ -6,8 +6,7 @@ import {
   LayoutDashboard, FolderKanban, CheckSquare, GitBranch,
   PiggyBank, FileText, Bell, BarChart3, Settings, LogOut,
   ChevronDown, Users, Shield, Archive, Target, UserPlus,
-  BookOpen, Calendar, HelpCircle, ShieldAlert, Gavel, MessageSquare, MapPin,
-} from 'lucide-react';
+  BookOpen, Calendar, HelpCircle, ShieldAlert, Gavel, MessageSquare, MapPin, MessageSquareWarning } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/lib/auth-context';
 import { useState } from 'react';
@@ -29,6 +28,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: '/recommendations', label: 'Recommandations', icon: ShieldAlert },
   { href: '/indicators',    label: 'Indicateurs',     icon: Target,          permission: 'dashboard.view' },
   { href: '/participants',  label: 'Participants',    icon: UserPlus,        permission: 'activity.read' },
+  { href: '/plaintes',      label: 'Plaintes',        icon: MessageSquareWarning, permission: 'activity.read' },
   { href: '/capitalisation', label: 'Capitalisation',  icon: BookOpen,        permission: 'document.download' },
   { href: '/planification', label: 'Planification',   icon: Calendar,        permission: 'plan.read' },
   { href: '/budgets',       label: 'Budget',          icon: PiggyBank,       permission: 'budget.read' },

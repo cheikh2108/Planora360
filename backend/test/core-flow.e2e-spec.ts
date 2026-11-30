@@ -638,8 +638,7 @@ describe('Parcours métier — plans, activités, suivi, validation', () => {
         firstName: 'Ibrahima',
         lastName: 'Ndiaye',
         phone: '+221770000000',
-        paymentMode: 'WAVE',
-        amount: 5000,
+        structure: 'Mairie de Kolda',
       });
       expect(res.status).toBe(201);
       const list = await coord.get(`/api/participants/activity/${activity.id}`);

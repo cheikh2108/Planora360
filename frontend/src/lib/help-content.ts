@@ -331,7 +331,7 @@ export const HELP_CONTENT: HelpPage[] = [
           <ol>
             <li>Allez sur l'activité concernée</li>
             <li>Cliquez sur <strong>"Ajouter un participant"</strong></li>
-            <li>Renseignez : nom, prénom, téléphone, mode de paiement</li>
+            <li>Renseignez : prénom, nom, fonction, structure et lieu de provenance (téléphone facultatif)</li>
           </ol>
         `,
       },
@@ -342,8 +342,8 @@ export const HELP_CONTENT: HelpPage[] = [
           <p>Vous pouvez importer une liste complète depuis un fichier Excel.</p>
           <p><strong>Format requis :</strong></p>
           <ul>
-            <li>Colonnes : Prénom, Nom, Téléphone, Mode de paiement, Montant</li>
-            <li>Modes acceptés : WAVE, ORANGE_MONEY</li>
+            <li>Colonnes : Prénom, Nom (obligatoires), Fonction, Structure, Lieu de provenance, Téléphone</li>
+            <li>L'ordre des colonnes et les majuscules n'ont pas d'importance</li>
           </ul>
         `,
       },

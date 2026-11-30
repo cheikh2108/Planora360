@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Save } from 'lucide-react';
-import api from '@/lib/api';
+import api, { getErrorMessage } from '@/lib/api';
 
 export default function NewParticipantPage() {
   const router = useRouter();
@@ -17,9 +17,10 @@ export default function NewParticipantPage() {
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
+    jobTitle: '',
+    structure: '',
+    origin: '',
     phone: '',
-    paymentMode: 'WAVE',
-    amount: '',
     activityId: '',
   });
 
@@ -45,14 +46,11 @@ export default function NewParticipantPage() {
     setLoading(true);
 
     try {
-      await api.post('/participants', {
-        ...formData,
-        amount: formData.amount ? parseFloat(formData.amount) : undefined,
-      });
+      await api.post('/participants', formData);
       router.push('/participants');
     } catch (error) {
       console.error('Erreur création participant:', error);
-      alert('Erreur lors de la création du participant');
+      alert(getErrorMessage(error, 'Erreur lors de la création du participant'));
     } finally {
       setLoading(false);
     }
@@ -101,50 +99,53 @@ export default function NewParticipantPage() {
               </div>
             </div>
 
-            <div className="space-y-2">
-              <label htmlFor="phone" className="text-sm font-medium text-slate-900">
-                Téléphone *
-              </label>
-              <Input
-                id="phone"
-                required
-                type="tel"
-                value={formData.phone}
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                placeholder="Ex: +221 77 123 45 67"
-              />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="space-y-2">
+                <label htmlFor="jobTitle" className="text-sm font-medium text-slate-900">
+                  Fonction
+                </label>
+                <Input
+                  id="jobTitle"
+                  value={formData.jobTitle}
+                  onChange={(e) => setFormData({ ...formData, jobTitle: e.target.value })}
+                  placeholder="Ex : Chargée de suivi"
+                />
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="structure" className="text-sm font-medium text-slate-900">
+                  Structure
+                </label>
+                <Input
+                  id="structure"
+                  value={formData.structure}
+                  onChange={(e) => setFormData({ ...formData, structure: e.target.value })}
+                  placeholder="Ex : Mairie de Kolda"
+                />
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="space-y-2">
-                <label htmlFor="paymentMode" className="text-sm font-medium text-slate-900">
-                  Mode de paiement *
-                </label>
-                <Select
-                  value={formData.paymentMode}
-                  onValueChange={(value) => setFormData({ ...formData, paymentMode: value })}
-                >
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="WAVE">Wave</SelectItem>
-                    <SelectItem value="ORANGE_MONEY">Orange Money</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-2">
-                <label htmlFor="amount" className="text-sm font-medium text-slate-900">
-                  Montant (FCFA)
+                <label htmlFor="origin" className="text-sm font-medium text-slate-900">
+                  Lieu de provenance
                 </label>
                 <Input
-                  id="amount"
-                  type="number"
-                  min="0"
-                  value={formData.amount}
-                  onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
-                  placeholder="Ex: 5000"
+                  id="origin"
+                  value={formData.origin}
+                  onChange={(e) => setFormData({ ...formData, origin: e.target.value })}
+                  placeholder="Ex : Kolda"
+                />
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="phone" className="text-sm font-medium text-slate-900">
+                  Téléphone
+                </label>
+                <Input
+                  id="phone"
+                  type="tel"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  placeholder="Facultatif"
                 />
               </div>
             </div>

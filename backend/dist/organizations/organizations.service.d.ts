@@ -16,6 +16,7 @@ export declare class OrganizationsService {
         brandColor: string | null;
         status: import(".prisma/client").$Enums.OrganizationStatus;
         rejectionReason: string | null;
+        publicComplaintsEnabled: boolean;
         trialEndsAt: Date | null;
         dexpayCustomerId: string | null;
         dexpaySubscriptionId: string | null;
@@ -47,6 +48,7 @@ export declare class OrganizationsService {
         brandColor: string | null;
         status: import(".prisma/client").$Enums.OrganizationStatus;
         rejectionReason: string | null;
+        publicComplaintsEnabled: boolean;
         trialEndsAt: Date | null;
         dexpayCustomerId: string | null;
         dexpaySubscriptionId: string | null;
@@ -74,6 +76,7 @@ export declare class OrganizationsService {
         brandColor: string | null;
         status: import(".prisma/client").$Enums.OrganizationStatus;
         rejectionReason: string | null;
+        publicComplaintsEnabled: boolean;
         trialEndsAt: Date | null;
         dexpayCustomerId: string | null;
         dexpaySubscriptionId: string | null;
@@ -101,6 +104,7 @@ export declare class OrganizationsService {
         brandColor: string | null;
         status: import(".prisma/client").$Enums.OrganizationStatus;
         rejectionReason: string | null;
+        publicComplaintsEnabled: boolean;
         trialEndsAt: Date | null;
         dexpayCustomerId: string | null;
         dexpaySubscriptionId: string | null;
@@ -134,6 +138,7 @@ export declare class OrganizationsService {
         brandColor: string | null;
         status: import(".prisma/client").$Enums.OrganizationStatus;
         rejectionReason: string | null;
+        publicComplaintsEnabled: boolean;
         trialEndsAt: Date | null;
         dexpayCustomerId: string | null;
         dexpaySubscriptionId: string | null;
@@ -156,6 +161,7 @@ export declare class OrganizationsService {
         brandColor: string | null;
         status: import(".prisma/client").$Enums.OrganizationStatus;
         rejectionReason: string | null;
+        publicComplaintsEnabled: boolean;
         trialEndsAt: Date | null;
         dexpayCustomerId: string | null;
         dexpaySubscriptionId: string | null;

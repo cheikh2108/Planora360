@@ -22,6 +22,10 @@ const PUBLIC_ROUTES = new Set([
   // Inscription payée : la personne n'a pas encore de compte actif au retour de DexPay
   'GET /api/auth/register/payment/:reference',
   'POST /api/auth/register/payment/:reference/retry',
+  // Formulaire public des plaintes (bénéficiaires sans compte ; désactivé tant que l'organisation ne l'active pas)
+  'GET /api/public/complaints/suivi/:reference',
+  'GET /api/public/complaints/:organizationId',
+  'POST /api/public/complaints/:organizationId',
   'GET /api/auth/verify-email/:token',
   'POST /api/auth/request-quote',
   'POST /api/auth/login',

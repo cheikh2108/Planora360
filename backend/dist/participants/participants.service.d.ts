@@ -12,9 +12,12 @@ export declare class ParticipantsService {
         lastName: string;
         updatedAt: Date;
         createdBy: string;
-        amount: number;
-        phone: string;
-        paymentMode: string;
+        amount: number | null;
+        phone: string | null;
+        jobTitle: string | null;
+        structure: string | null;
+        origin: string | null;
+        paymentMode: string | null;
     }>;
     importFromExcel(file: Express.Multer.File, activityId: string, organizationId: string, userId: string): Promise<{
         success: boolean;
@@ -24,6 +27,13 @@ export declare class ParticipantsService {
         }[];
         imported: number;
         total: number;
+        skipped?: undefined;
+    } | {
+        success: boolean;
+        imported: number;
+        total: number;
+        skipped: number;
+        errors: never[];
     }>;
     findByActivity(activityId: string, organizationId: string): Promise<{
         organizationId: string;
@@ -34,9 +44,12 @@ export declare class ParticipantsService {
         lastName: string;
         updatedAt: Date;
         createdBy: string;
-        amount: number;
-        phone: string;
-        paymentMode: string;
+        amount: number | null;
+        phone: string | null;
+        jobTitle: string | null;
+        structure: string | null;
+        origin: string | null;
+        paymentMode: string | null;
     }[]>;
     remove(id: string, organizationId: string): Promise<{
         organizationId: string;
@@ -47,8 +60,11 @@ export declare class ParticipantsService {
         lastName: string;
         updatedAt: Date;
         createdBy: string;
-        amount: number;
-        phone: string;
-        paymentMode: string;
+        amount: number | null;
+        phone: string | null;
+        jobTitle: string | null;
+        structure: string | null;
+        origin: string | null;
+        paymentMode: string | null;
     }>;
 }

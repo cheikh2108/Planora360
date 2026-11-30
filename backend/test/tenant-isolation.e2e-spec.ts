@@ -208,7 +208,7 @@ const ATTEMPTS: Attempt[] = [
       firstName: 'X',
       lastName: 'Y',
       phone: '+221700000000',
-      paymentMode: 'WAVE',
+      jobTitle: 'Animateur',
     }),
   ],
   ['lire un utilisateur', 'get', (i) => `/api/users/${i.userA}`],
@@ -424,7 +424,7 @@ describe('Isolation entre organisations', () => {
         firstName: 'Awa',
         lastName: 'A',
         phone: '+221770000001',
-        paymentMode: 'WAVE',
+        jobTitle: 'Animateur',
       })
     ).body.id;
     ids.document = (

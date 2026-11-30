@@ -11,6 +11,7 @@ export declare function loadSessionUser(prisma: PrismaService, userId: string | 
         brandColor: string | null;
         status: import(".prisma/client").$Enums.OrganizationStatus;
         rejectionReason: string | null;
+        publicComplaintsEnabled: boolean;
         trialEndsAt: Date | null;
         dexpayCustomerId: string | null;
         dexpaySubscriptionId: string | null;

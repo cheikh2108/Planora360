@@ -142,6 +142,8 @@ model Organization {
   subscriptionPlan SubscriptionPlan   @default(INDIVIDUEL)
   status           OrganizationStatus @default(PENDING_PAYMENT)
   rejectionReason  String?
+  // Formulaire public de dépôt de plaintes (lien / QR code), désactivé par défaut
+  publicComplaintsEnabled Boolean @default(false)
   trialEndsAt      DateTime?
   createdAt        DateTime           @default(now())
   deletedAt        DateTime?
@@ -166,6 +168,7 @@ model Organization {
   auditLogs             AuditLog[]
   securityEvents        SecurityEvent[]
   participants          Participant[]
+  complaints            Complaint[]
   capitalizationRecords CapitalizationRecord[]
   annualWorkPlans       AnnualWorkPlan[]
   resultsMatrix         ResultsMatrix?
@@ -228,6 +231,9 @@ model User {
 
   refreshTokens           RefreshToken[]
   passwordResetTokens     PasswordResetToken[]
+  complaintsAssigned      Complaint[]            @relation("ComplaintAssignee")
+  complaintsCreated       Complaint[]            @relation("ComplaintCreator")
+  complaintEvents         ComplaintEvent[]
   responsibleActivities   Activity[]             @relation("ActivityResponsible")
   checklistItems          ChecklistItem[]        @relation("ChecklistResponsible")
   collaboratingActivities ActivityCollaborator[] @relation("ActivityCollaborators")
@@ -358,6 +364,7 @@ model ActionPlan {
 
   @@index([organizationId])
   @@map("action_plans")
+  complaints Complaint[]
 }
 
 model Axis {
@@ -419,6 +426,7 @@ model Activity {
   @@index([organizationId, status])
   @@index([axisId])
   @@map("activities")
+  complaints Complaint[]
 }
 
 model ActivityCollaborator {
@@ -599,9 +607,13 @@ model Participant {
 
   firstName   String
   lastName    String
-  phone       String
-  paymentMode String // "WAVE" | "ORANGE_MONEY"
-  amount      Float
+  jobTitle    String? // fonction
+  structure   String?
+  origin      String? // lieu de provenance
+  phone       String?
+  // Anciennes colonnes de paiement (per diem) : conservées pour les données existantes, plus saisies
+  paymentMode String? // "WAVE" | "ORANGE_MONEY"
+  amount      Float?
 
   createdBy String
   createdAt DateTime @default(now())
@@ -1889,4 +1901,74 @@ model Payment {
   @@index([organizationId])
   @@index([status])
   @@map("payments")
+}
+
+
+// MODULE GESTION DES PLAINTES (plaintes, réclamations, feedbacks, suggestions)
+model Complaint {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  /// Numéro de suivi communiqué au plaignant (ex. PL-7K3M9QX2)
+  reference      String       @unique
+
+  type     String // PLAINTE | RECLAMATION | FEEDBACK | SUGGESTION
+  category String // voir src/complaints/complaint-constants.ts
+  channel  String // FORMULAIRE_EN_LIGNE | TELEPHONE | EMAIL | EN_PERSONNE | COURRIER | REUNION | BOITE_A_SUGGESTIONS | AUTRE
+  severity String @default("MOYENNE") // FAIBLE | MOYENNE | ELEVEE | CRITIQUE
+  /// Plainte sensible (VBG, fraude…) : visible des administrateurs, coordinateurs et de la personne assignée
+  sensitive Boolean @default(false)
+
+  subject     String
+  description String @db.Text
+
+  isAnonymous         Boolean @default(false)
+  complainantName     String?
+  complainantPhone    String?
+  complainantEmail    String?
+  complainantLocality String?
+
+  actionPlanId String?
+  actionPlan   ActionPlan? @relation(fields: [actionPlanId], references: [id], onDelete: SetNull)
+  activityId   String?
+  activity     Activity?   @relation(fields: [activityId], references: [id], onDelete: SetNull)
+
+  status       String    @default("RECUE") // RECUE | EN_TRAITEMENT | RESOLUE | REJETEE | CLOTUREE
+  assignedToId String?
+  assignedTo   User?     @relation("ComplaintAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  receivedAt   DateTime  @default(now())
+  dueDate      DateTime
+  /// Réponse communiquée au plaignant (obligatoire pour résoudre ou rejeter)
+  resolution   String?   @db.Text
+  resolvedAt   DateTime?
+  closedAt     DateTime?
+
+  createdById String?
+  createdBy   User?    @relation("ComplaintCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+
+  events ComplaintEvent[]
+
+  @@index([organizationId, status])
+  @@index([organizationId, createdAt])
+  @@index([assignedToId])
+  @@map("complaints")
+}
+
+model ComplaintEvent {
+  id          String    @id @default(cuid())
+  complaintId String
+  complaint   Complaint @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+  type        String // CREATED | STATUS_CHANGED | ASSIGNED | COMMENT | UPDATED
+  fromStatus  String?
+  toStatus    String?
+  message     String?   @db.Text
+  userId      String?
+  user        User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt   DateTime  @default(now())
+
+  @@index([complaintId, createdAt])
+  @@map("complaint_events")
 }

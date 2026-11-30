@@ -71,6 +71,25 @@ export declare class NotificationsService {
         reference: string;
         periodEnd: Date;
     }): Promise<void>;
+    sendComplaintReceived(params: {
+        email: string;
+        firstName: string;
+        reference: string;
+        typeLabel: string;
+        categoryLabel: string;
+        severityLabel: string;
+        subject: string | null;
+        sensitive: boolean;
+        complaintId: string;
+    }): Promise<void>;
+    sendComplaintAssigned(params: {
+        email: string;
+        firstName: string;
+        reference: string;
+        subject: string | null;
+        dueDate: Date;
+        complaintId: string;
+    }): Promise<void>;
     sendPaidSignupToSupport(params: {
         organizationName: string;
         organizationId: string;

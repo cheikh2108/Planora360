@@ -197,7 +197,7 @@ describe('Sécurité — rôles et privilèges', () => {
             firstName: 'X',
             lastName: 'Y',
             phone: '+221700000000',
-            paymentMode: 'WAVE',
+            jobTitle: 'Animateur',
           },
         ],
       ],

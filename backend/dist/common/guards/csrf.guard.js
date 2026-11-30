@@ -27,6 +27,9 @@ let CsrfGuard = class CsrfGuard {
         if (/^\/(api\/)?auth\/(login|register|register\/payment\/[A-Za-z0-9-]+\/retry|refresh|request-quote|forgot-password|reset-password|reset-password\/check)$/.test(path)) {
             return true;
         }
+        if (/^\/(api\/)?public\/complaints\/[A-Za-z0-9_-]+$/.test(path)) {
+            return true;
+        }
         if (/^\/(api\/)?dexpay\/webhook$/.test(path)) {
             return true;
         }

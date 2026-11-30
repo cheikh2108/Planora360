@@ -59,13 +59,23 @@ let ParticipantsService = class ParticipantsService {
         if (!activity) {
             throw new common_1.NotFoundException('Activité non trouvée');
         }
+        if (dto.phone) {
+            const duplicate = await this.prisma.participant.findFirst({
+                where: { activityId: dto.activityId, phone: dto.phone },
+                select: { id: true },
+            });
+            if (duplicate) {
+                throw new common_1.ConflictException('Un participant avec ce numéro de téléphone est déjà inscrit à cette activité');
+            }
+        }
         return this.prisma.participant.create({
             data: {
                 firstName: dto.firstName,
                 lastName: dto.lastName,
-                phone: dto.phone,
-                paymentMode: dto.paymentMode,
-                amount: dto.amount ?? 0,
+                jobTitle: dto.jobTitle ?? null,
+                structure: dto.structure ?? null,
+                origin: dto.origin ?? null,
+                phone: dto.phone ?? null,
                 activityId: dto.activityId,
                 organizationId,
                 createdBy: userId,
@@ -102,53 +112,42 @@ let ParticipantsService = class ParticipantsService {
         if (!data || data.length === 0) {
             throw new common_1.BadRequestException('Le fichier Excel est vide');
         }
+        const activity = await this.prisma.activity.findFirst({ where: { id: activityId, organizationId } });
+        if (!activity) {
+            throw new common_1.NotFoundException('Activité non trouvée');
+        }
         const errors = [];
         const participants = [];
+        const pick = (row, ...names) => {
+            const wanted = names.map(normalizeHeader);
+            for (const [key, value] of Object.entries(row)) {
+                if (wanted.includes(normalizeHeader(key)))
+                    return cellText(value);
+            }
+            return '';
+        };
         for (let i = 0; i < data.length; i++) {
             const row = data[i];
             const lineNumber = i + 2;
-            try {
-                if (!row['Prénom'] || !row['Nom'] || !row['Téléphone'] || !row['Mode de paiement'] || !row['Montant']) {
-                    errors.push({
-                        line: lineNumber,
-                        error: 'Colonnes manquantes (Prénom, Nom, Téléphone, Mode de paiement, Montant)',
-                    });
-                    continue;
-                }
-                const paymentMode = row['Mode de paiement'].toUpperCase();
-                if (!['WAVE', 'ORANGE_MONEY', 'ORANGE MONEY'].includes(paymentMode)) {
-                    errors.push({
-                        line: lineNumber,
-                        error: `Mode de paiement invalide: ${row['Mode de paiement']} (attendu: WAVE ou ORANGE_MONEY)`,
-                    });
-                    continue;
-                }
-                const phone = String(row['Téléphone']).trim();
-                const amount = parseFloat(row['Montant']);
-                if (isNaN(amount) || amount <= 0) {
-                    errors.push({
-                        line: lineNumber,
-                        error: `Montant invalide: ${row['Montant']}`,
-                    });
-                    continue;
-                }
-                participants.push({
-                    firstName: String(row['Prénom']).trim(),
-                    lastName: String(row['Nom']).trim(),
-                    phone,
-                    paymentMode: paymentMode === 'ORANGE MONEY' ? 'ORANGE_MONEY' : paymentMode,
-                    amount,
-                    activityId,
-                    organizationId,
-                    createdBy: userId,
-                });
+            const firstName = pick(row, 'Prénom', 'Prenom', 'First name');
+            const lastName = pick(row, 'Nom', 'Last name');
+            if (!firstName && !lastName && !Object.values(row).some((v) => cellText(v)))
+                continue;
+            if (!firstName || !lastName) {
+                errors.push({ line: lineNumber, error: 'Prénom et Nom sont obligatoires' });
+                continue;
             }
-            catch (error) {
-                errors.push({
-                    line: lineNumber,
-                    error: error.message || 'Erreur de parsing',
-                });
-            }
+            participants.push({
+                firstName: firstName.slice(0, 100),
+                lastName: lastName.slice(0, 100),
+                jobTitle: pick(row, 'Fonction', 'Poste').slice(0, 150) || null,
+                structure: pick(row, 'Structure', 'Organisation', 'Institution').slice(0, 200) || null,
+                origin: pick(row, 'Lieu de provenance', 'Provenance', 'Localité', 'Lieu').slice(0, 150) || null,
+                phone: pick(row, 'Téléphone', 'Telephone', 'Tél', 'Tel').slice(0, 30) || null,
+                activityId,
+                organizationId,
+                createdBy: userId,
+            });
         }
         if (errors.length > 0) {
             return {
@@ -165,7 +164,8 @@ let ParticipantsService = class ParticipantsService {
         return {
             success: true,
             imported: created.count,
-            total: data.length,
+            total: participants.length,
+            skipped: participants.length - created.count,
             errors: [],
         };
     }
@@ -197,4 +197,24 @@ exports.ParticipantsService = ParticipantsService = __decorate([
     (0, common_1.Injectable)(),
     __metadata("design:paramtypes", [prisma_service_1.PrismaService])
 ], ParticipantsService);
+function normalizeHeader(value) {
+    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+function cellText(value) {
+    if (value === null || value === undefined)
+        return '';
+    if (typeof value === 'object') {
+        const v = value;
+        if (Array.isArray(v.richText))
+            return v.richText.map((r) => r.text).join('').trim();
+        if (v.text !== undefined)
+            return cellText(v.text);
+        if (v.result !== undefined)
+            return cellText(v.result);
+        if (value instanceof Date)
+            return value.toISOString().slice(0, 10);
+        return '';
+    }
+    return String(value).trim();
+}
 //# sourceMappingURL=participants.service.js.map

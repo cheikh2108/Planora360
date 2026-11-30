@@ -510,6 +510,41 @@ let NotificationsService = NotificationsService_1 = class NotificationsService {
             headerGradient: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
         }));
     }
+    async sendComplaintReceived(params) {
+        const rows = [
+            { label: 'Numéro', value: this.esc(params.reference) },
+            { label: 'Type', value: this.esc(params.typeLabel) },
+            { label: 'Catégorie', value: this.esc(params.categoryLabel) },
+            { label: 'Gravité', value: this.esc(params.severityLabel) },
+            ...(params.subject ? [{ label: 'Objet', value: this.esc(params.subject) }] : []),
+        ];
+        const content = `
+      <p style="margin:0 0 24px;color:#0f172a;font-size:16px">Bonjour <strong>${this.esc(params.firstName)}</strong>,</p>
+      <p style="margin:0 0 24px;color:#475569;font-size:15px;line-height:1.7">
+        Une nouvelle ${this.esc(params.typeLabel.toLowerCase())} a été enregistrée dans PLANORA 360.
+      </p>
+      ${this.emailTemplates.infoCard({ rows })}
+      ${params.sensitive ? this.emailTemplates.alert({ type: 'warning', message: 'Plainte sensible : son contenu n\'est consultable que dans l\'application, par les administrateurs, les coordinateurs et la personne assignée.' }) : ''}
+      <div style="text-align:center;margin:32px 0">
+        ${this.emailTemplates.button({ text: 'Ouvrir la plainte', url: `${this.frontendUrl}/plaintes/${params.complaintId}` })}
+      </div>
+    `;
+        await this.sendEmail(params.email, `[PLANORA 360] ${params.typeLabel} reçue - ${params.reference}`, this.emailTemplates.base({ title: `${params.typeLabel} reçue`, preheader: `${params.reference} - ${params.categoryLabel}`, content }));
+    }
+    async sendComplaintAssigned(params) {
+        const due = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(params.dueDate);
+        const content = `
+      <p style="margin:0 0 24px;color:#0f172a;font-size:16px">Bonjour <strong>${this.esc(params.firstName)}</strong>,</p>
+      <p style="margin:0 0 24px;color:#475569;font-size:15px;line-height:1.7">
+        La plainte <strong>${this.esc(params.reference)}</strong> vous a été confiée. Merci de la traiter et de répondre au plaignant avant le <strong>${due}</strong>.
+      </p>
+      ${params.subject ? this.emailTemplates.infoCard({ rows: [{ label: 'Objet', value: this.esc(params.subject) }] }) : ''}
+      <div style="text-align:center;margin:32px 0">
+        ${this.emailTemplates.button({ text: 'Traiter la plainte', url: `${this.frontendUrl}/plaintes/${params.complaintId}` })}
+      </div>
+    `;
+        await this.sendEmail(params.email, `[PLANORA 360] Plainte ${params.reference} à traiter`, this.emailTemplates.base({ title: 'Plainte à traiter', preheader: `${params.reference} - avant le ${due}`, content }));
+    }
     async sendPaidSignupToSupport(params) {
         const supportEmail = this.config.get('SUPPORT_EMAIL') || 'admin@ataaba.com';
         const amount = `${new Intl.NumberFormat('fr-FR').format(params.amount)} ${params.currency === 'XOF' ? 'FCFA' : this.esc(params.currency)}`;

@@ -8,7 +8,7 @@ import {
   AlertTriangle, GitBranch, Send, Shield, CheckCheck,
   PlayCircle, PauseCircle, RotateCcw, Trash2, ShieldAlert,
   FileText, MessageSquare, ListTodo, Target, Clock,
-  DollarSign, Archive, Plus, Wallet, FileUp,
+  DollarSign, Archive, Plus, Wallet, FileUp, MessageSquareWarning,
 } from 'lucide-react';
 
 export const ACTION_CONFIG: Record<string, { icon: React.ElementType; badge: string; dot: string; label: string }> = {
@@ -25,6 +25,13 @@ export const ACTION_CONFIG: Record<string, { icon: React.ElementType; badge: str
   UPLOAD:                { icon: Upload,       badge: 'bg-purple-500/15 text-purple-400', dot: 'bg-purple-500',  label: 'Document ajouté' },
   UPLOAD_DOCUMENT:       { icon: FileUp,       badge: 'bg-purple-500/15 text-purple-400', dot: 'bg-purple-500',  label: 'Document téléversé' },
   DELETE_DOCUMENT:       { icon: Trash2,       badge: 'bg-red-500/15 text-red-400',       dot: 'bg-red-500',     label: 'Document supprimé' },
+
+  // Plaintes (les plaintes confidentielles ne sont jamais journalisées)
+  COMPLAINT_CREATED:        { icon: MessageSquareWarning, badge: 'bg-rose-500/15 text-rose-400',   dot: 'bg-rose-500',    label: 'Plainte enregistrée' },
+  COMPLAINT_ASSIGNED:       { icon: UserPlus,     badge: 'bg-amber-500/15 text-amber-400',   dot: 'bg-amber-500',   label: 'Plainte assignée' },
+  COMPLAINT_STATUS_CHANGED: { icon: GitBranch,    badge: 'bg-sky-500/15 text-sky-400',       dot: 'bg-sky-500',     label: 'Plainte mise à jour' },
+  COMPLAINT_UPDATED:        { icon: Edit3,        badge: 'bg-slate-500/15 text-slate-400',   dot: 'bg-slate-500',   label: 'Plainte modifiée' },
+  COMPLAINT_DELETED:        { icon: Trash2,       badge: 'bg-red-500/15 text-red-400',       dot: 'bg-red-500',     label: 'Plainte supprimée' },
 
   // Users
   CREATE_USER:           { icon: UserPlus,     badge: 'bg-indigo-500/15 text-indigo-400', dot: 'bg-indigo-500',  label: 'Utilisateur créé' },
