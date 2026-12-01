@@ -85,7 +85,9 @@ export function SelectValue({ placeholder }: SelectValueProps) {
 export function SelectContent({ children }: { children: React.ReactNode }) {
   const { open, setOpen } = useSelectContext();
 
-  if (!open) return null;
+  // Menu fermé : les options restent montées (cachées) pour enregistrer leur libellé,
+  // sinon le bouton afficherait l'identifiant brut tant que le menu n'a jamais été ouvert.
+  if (!open) return <div hidden aria-hidden="true">{children}</div>;
 
   return (
     <>
