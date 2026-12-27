@@ -41,7 +41,7 @@
     "@nestjs/throttler": "^6.5.0",
     "@nestjs/websockets": "^11.0.0",
     "@prisma/adapter-pg": "^7.9.1",
-    "@prisma/client": "^7.10.0",
+    "@prisma/client": "^7.10.1",
     "@sentry/nestjs": "^10.70.0",
     "@sentry/node": "^10.70.0",
     "@types/bcryptjs": "^2.4.6",
@@ -73,7 +73,7 @@
     "pdfkit": "^0.19.1",
     "pg": "^8.22.0",
     "posthog-node": "^5.21.2",
-    "prisma": "^7.9.1",
+    "prisma": "^7.10.1",
     "qrcode": "^1.5.4",
     "reflect-metadata": "^0.2.2",
     "resend": "^6.18.1",
@@ -123,5 +123,33 @@
     ],
     "coverageDirectory": "../coverage",
     "testEnvironment": "node"
+  },
+  "overrides": {
+    "exceljs": {
+      "unzipper": "^0.12.5",
+      "uuid": "^11.1.1"
+    },
+    "prisma": {
+      "mysql2": "^3.27.0"
+    },
+    "@prisma/config": {
+      "effect": "^3.22.6"
+    },
+    "@nestjs/cli": {
+      "glob": "^15.0.16"
+    },
+    "@jest/reporters": {
+      "glob": "^15.0.16"
+    },
+    "jest-config": {
+      "glob": "^15.0.16"
+    },
+    "jest-runtime": {
+      "glob": "^15.0.16"
+    },
+    "test-exclude": {
+      "glob": "^15.0.16",
+      "minimatch": "^11.0.28"
+    }
   }
 }
