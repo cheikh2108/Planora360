@@ -107,7 +107,7 @@ function RoleModal({ open, onClose, role }: {
   }, [open, role]);
 
   const { mutate: save, isPending } = useMutation({
-    mutationFn: () => isEdit && role
+    mutationFn: (): Promise<unknown> => isEdit && role
       ? rolesApi.update(role.id, { name, permissions })
       : rolesApi.create({ name, permissions }),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ['roles'] }); onClose(); },
